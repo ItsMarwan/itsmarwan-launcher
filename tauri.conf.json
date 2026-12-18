@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ItsMarwan Launcher", "version": "0.4.0", "identifier": "xyz.itsmarwan.launcher",
+  "build": { "beforeBuildCommand": "npm run ui:build", "beforeDevCommand": "npx vite --config vite.config.mjs", "devUrl": "http://localhost:1420", "frontendDist": "./dist" },
+  "app": {
+    "windows": [{ "label": "main", "title": "ItsMarwan Launcher", "width": 1240, "height": 820, "minWidth": 860, "minHeight": 600, "decorations": false, "backgroundColor": "#000000" }],
+    "security": { "csp": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost https: data:; connect-src ipc: http://ipc.localhost; font-src 'self' data:" }
+  },
+  "bundle": { "active": true, "targets": ["msi"], "icon": ["ui/assets/favicon.png", "ui/assets/favicon.ico"], "shortDescription": "Your ItsMarwan UEFN library", "windows": { "nsis": { "installMode": "currentUser" } } },
+  "plugins": { "deep-link": { "desktop": { "schemes": ["itsmarwan-dm"] } } }
+}

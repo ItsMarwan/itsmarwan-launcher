@@ -1,0 +1,570 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Space Grotesk / Inter / JetBrains Mono are loaded exactly once, self-hosted, via
+   next/font/google in app/layout.tsx, which injects them as the --font-space-grotesk,
+   --font-inter, and --font-jetbrains-mono variables on <html>. Referencing those
+   variables here (instead of the bare family names) is what actually makes this
+   CSS use the self-hosted files rather than falling back to a system font of the
+   same name while something else on the page failed to load Google's stylesheet. */
+:root {
+  color: #F2F2F5;
+  background: #000000;
+  font-family: var(--font-inter), sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(45, 126, 234, 0.16), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 0%, rgba(45, 126, 234, 0.08), transparent 55%),
+    radial-gradient(ellipse 900px 600px at 50% 120%, rgba(45, 126, 234, 0.05), transparent 60%),
+    #000000;
+  color: #F2F2F5;
+  font-family: var(--font-inter), sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(45, 126, 234, 0.35);
+}
+
+/* No focus outlines or focus rings anywhere: the blue outline (and the one a button got back after a popup
+   closed) looked cheap. Hover/active states use border and background changes instead. This also neutralises
+   Tailwind ring-* / outline-* utilities on focus, so nothing needs removing per component. */
+*:focus,
+*:focus-visible,
+*:focus-within {
+  outline: none !important;
+}
+*:focus,
+*:focus-visible,
+*:focus-within {
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+}
+
+/* Noise texture overlay for a considered, non-flat surface feel */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.asset-slide {
+  animation: asset-slide 0.5s ease-out;
+}
+
+.asset-progress-bar {
+  width: 0%;
+  animation: asset-progress 8s linear;
+}
+
+@keyframes asset-slide {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes asset-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes globalLoaderBracesPulse {
+  0% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.35;
+  }
+}
+
+.global-loader-braces {
+  animation: globalLoaderBracesPulse 1.8s ease-in-out infinite;
+  will-change: opacity;
+}
+
+#global-loader-background {
+  transition:
+    opacity 600ms ease-in-out,
+    visibility 0s linear 600ms;
+}
+
+#global-loader-background.global-loader-background-hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Force-hide helper for pages that should not show the global loading UI. */
+[aria-label="Loading"].global-loader-force-hide {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 600ms ease-in-out;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .global-loader-braces {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #8C8C94 0%, #F2F2F5 50%, #8C8C94 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Skeleton loading blocks (<Skeleton />). Translucent on purpose: a placeholder takes on the tint of whatever it
+   sits on (glass panel, blue subscription card, green banner) instead of painting opaque grey slabs over it.
+   A soft light band sweeps across, slow and low-contrast so it reads as "loading", not as flashing. */
+.vk-skeleton {
+  background-color: rgba(255, 255, 255, 0.055);
+  background-image: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.07) 45%, rgba(255, 255, 255, 0.11) 50%, rgba(255, 255, 255, 0.07) 55%, transparent 80%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: vkSkeletonSweep 1.8s ease-in-out infinite;
+}
+
+@keyframes vkSkeletonSweep {
+  from {
+    background-position: 110% 0;
+  }
+  to {
+    background-position: -10% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vk-skeleton {
+    animation: none;
+    background-image: none;
+  }
+}
+
+/* Text-shaped skeleton: put placeholder characters (e.g. "0,000") in it and they render as softly shimmering
+   glyphs the exact size of the real text - no box, no pulsing. */
+.vk-text-skeleton {
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.1) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: vkTextShimmer 1.6s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes vkTextShimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vk-text-skeleton {
+    animation: none;
+    background: rgba(255, 255, 255, 0.14);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Apply additional top padding on wider screens so content doesn't sit under
+   the sticky header when pages use fixed/sticky child elements. Uses the
+   measured --site-header-h value set by the Layout component. */
+@media (min-width: 768px) {
+  .pt-header-offset {
+    padding-top: var(--site-header-h, 0px) !important;
+  }
+}
+
+/* Modal root: push modals below the site header on wider screens so inputs aren't
+   covered by the sticky navbar. Uses the measured --site-header-h published by Layout. */
+@media (min-width: 768px) {
+  .vk-modal-root {
+    align-items: flex-start !important;
+    padding-top: calc(var(--site-header-h, 0px) + 1rem) !important;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  /* Opt-in: modals that should sit in the middle of the screen instead (ConfirmModal, DiscordFreeModal).
+     Add `vk-modal-center` next to `vk-modal-root`. Two classes beat the rule above without touching other modals. */
+  .vk-modal-root.vk-modal-center {
+    align-items: center !important;
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+}
+
+/* Drawer root offset for admin drawers so the top of the panel is always below the header. */
+@media (min-width: 768px) {
+  .vk-drawer-root {
+    top: var(--admin-nav-h, 0px) !important;
+  }
+  .vk-drawer-root > aside {
+    height: calc(100dvh - var(--admin-nav-h, 0px));
+  }
+}
+
+/* ------------------------------------------------------------------------------------------
+   Glass design language
+   The navbar is the reference: a rounded, translucent dark shell with a blurred backdrop, a
+   hairline white border and the logo blue as the single accent. Everything below reuses that
+   recipe so cards, panels, inputs, chips and buttons all read as one family.
+   ------------------------------------------------------------------------------------------ */
+@layer components {
+  /* Main content panel - cards, forms, detail sections. */
+  .glass {
+    @apply rounded-3xl border border-line bg-surface shadow-glass backdrop-blur-md;
+  }
+
+  /* Lighter panel for things nested inside a .glass panel (rows, stat tiles, code blocks). */
+  .glass-soft {
+    @apply rounded-2xl border border-line bg-white/[0.03];
+  }
+
+  /* Interactive panel: same as .glass but its edge brightens slightly on hover. */
+  .glass-hover {
+    @apply transition-[transform,border-color,box-shadow,background-color] duration-300 ease-out;
+  }
+  .glass-hover:hover {
+    @apply border-lineBright;
+  }
+
+  /* Single-line text fields: capsule, like the navbar links. */
+  .glass-input {
+    @apply w-full rounded-full border border-line bg-white/[0.04] px-4 py-2.5 text-sm text-paper backdrop-blur-sm transition-[border-color,background-color,box-shadow] duration-200 placeholder:text-muted2;
+  }
+  /* Multi-line fields and selects: same material, softer corner so text isn't clipped. */
+  .glass-field {
+    @apply w-full rounded-2xl border border-line bg-white/[0.04] px-4 py-3 text-sm text-paper backdrop-blur-sm transition-[border-color,background-color,box-shadow] duration-200 placeholder:text-muted2;
+  }
+  .glass-input:hover,
+  .glass-field:hover {
+    @apply border-lineBright;
+  }
+  .glass-input:focus,
+  .glass-field:focus {
+    @apply border-lineBright bg-white/[0.06] outline-none;
+  }
+  .glass-input:disabled,
+  .glass-field:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-blue px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition-colors hover:bg-blueBright disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-glass {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-line bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-paper backdrop-blur-sm transition-colors hover:border-blue/50 hover:bg-blue/10 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* Compact size for dense rows, cards and the navbar. Combine with .btn-primary / .btn-glass. */
+  .btn-sm {
+    @apply gap-1.5 px-4 py-2 text-xs;
+  }
+
+  /* Page title: one size for every page's <h1>. Spacing above it is set per page with mt-*. */
+  .page-title {
+    @apply font-display text-3xl text-paper sm:text-4xl;
+  }
+  /* Small uppercase label above titles and section headings. */
+  .eyebrow {
+    @apply text-xs2 font-semibold uppercase tracking-wider text-muted;
+  }
+
+  /* Overlay system: backdrop + floating surfaces (modals, drawers, toasts, banners).
+     Floating surfaces are more opaque than .glass so text stays readable over busy content. */
+  .glass-backdrop {
+    @apply bg-black/55 backdrop-blur-sm;
+  }
+  .glass-modal {
+    @apply rounded-3xl border border-lineBright bg-surface backdrop-blur-xl;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 40px 90px -30px rgba(0, 0, 0, 0.85);
+  }
+  /* The corner pill (cart / reference codes). The drop-shadow filter adds a dark shadow underneath so it stays
+     visible over any page content. */
+  .floating-pill {
+    @apply shadow-glow;
+    filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.5));
+  }
+  .floating-pill-quiet {
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+  }
+  .glass-drawer {
+    @apply border-l border-lineBright bg-surface backdrop-blur-xl;
+    box-shadow: -24px 0 60px -20px rgba(0, 0, 0, 0.7);
+  }
+  .glass-toast {
+    @apply rounded-2xl border border-line bg-surface backdrop-blur-xl;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 48px -24px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Pill used for filters, toggles and small tags. */
+  .glass-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white/[0.04] px-3.5 py-1.5 text-sm font-medium text-muted backdrop-blur-sm transition-colors hover:border-lineBright hover:text-paper;
+  }
+  .glass-chip[data-active='true'] {
+    @apply border-blue bg-blue text-white shadow-glow;
+  }
+}
+
+
+/* ---- Low-power device mode -------------------------------------------------------------
+   Set by the inline script in app/layout.tsx (<= 4GB RAM, <= 4 cores, Save-Data, 2g/3g, or
+   prefers-reduced-motion). backdrop-filter blur is by far the most expensive paint effect on
+   weak GPUs, and decorative infinite animations keep the compositor busy forever. */
+html[data-perf="low"] *,
+html[data-perf="low"] *::before,
+html[data-perf="low"] *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+html[data-perf="low"] .vk-text-skeleton {
+  animation: none !important;
+  background: rgba(255, 255, 255, 0.14);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+html[data-perf="low"] .vk-skeleton {
+  animation: none !important;
+  background-image: none !important;
+}
+
+/* Skip layout/paint work for below-the-fold sections until they're near the viewport. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* Add to globals.css */
+.scrollbar-invisible {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-invisible::-webkit-scrollbar {
+  display: none;
+}
+
+.glass,
+.glass-modal,
+.glass-drawer,
+.glass-toast {
+  background-clip: padding-box;
+  isolation: isolate;
+}
+
+/* ---- Receipt paper (checkout) ---------------------------------------------------------------
+   A real-receipt silhouette: scalloped "torn" top and bottom edges cut with a mask, so it reads
+   as a slip of paper rather than another glass card. The drop shadow lives on the wrapper
+   (.receipt-paper-shadow) because a masked element can't cast its own. */
+.receipt-paper {
+  --receipt-notch: 7px;
+  background-color: #111113;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 30%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 3px);
+  -webkit-mask:
+    radial-gradient(circle var(--receipt-notch) at 50% 0, transparent 97%, #000) top / calc(var(--receipt-notch) * 2.6) 51% repeat-x,
+    radial-gradient(circle var(--receipt-notch) at 50% 100%, transparent 97%, #000) bottom / calc(var(--receipt-notch) * 2.6) 51% repeat-x;
+  mask:
+    radial-gradient(circle var(--receipt-notch) at 50% 0, transparent 97%, #000) top / calc(var(--receipt-notch) * 2.6) 51% repeat-x,
+    radial-gradient(circle var(--receipt-notch) at 50% 100%, transparent 97%, #000) bottom / calc(var(--receipt-notch) * 2.6) 51% repeat-x;
+}
+.receipt-paper-shadow {
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.14));
+}
+/* Decorative barcode at the foot of a receipt. */
+.receipt-barcode {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(242, 242, 245, 0.55) 0 2px,
+    transparent 2px 4px,
+    rgba(242, 242, 245, 0.55) 4px 5px,
+    transparent 5px 8px,
+    rgba(242, 242, 245, 0.55) 8px 11px,
+    transparent 11px 13px
+  );
+}
+
+/* ---- Site background grid ---------------------------------------------------------------------
+   Blueprint grid + soft brand-blue light anchored to the top of every page (store and the
+   itsmarwan.xyz landing page) as an accent: it scrolls away with the page and fades out about
+   40rem down. Rendered once by src/components/Layout.tsx. */
+.site-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40rem;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 45% at 72% 0%, rgb(45 126 234 / 0.16), transparent 70%),
+    radial-gradient(ellipse 35% 35% at 12% 4%, rgb(92 163 245 / 0.07), transparent 70%),
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 56px 56px;
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 35%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 35%, transparent 100%);
+}
+
+/* Cached ban (src/lib/ban-cache.ts): nothing paints until Layout has the banned UI ready. */
+html[data-ban-pending] body {
+  visibility: hidden;
+}
+
+/* Google Translate (src/context/TranslateContext.tsx): hide every piece of Google's own UI. The site's
+   LanguageSwitcher and TranslateProgressPill replace it. Google also pushes <body> down 40px for its
+   top bar, which is undone here. */
+body {
+  top: 0 !important;
+}
+#google_translate_element,
+.goog-te-banner-frame,
+iframe.skiptranslate,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-te-spinner-pos,
+.goog-tooltip,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-aZ2wEe-OiiCO,
+.VIpgJd-yAWNEb-L7lbkb {
+  display: none !important;
+}
+.goog-text-highlight,
+.VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* Arabic via Google Translate (html.translated-rtl). Google marks every translated fragment
+   dir="auto", which cuts a sentence into separate pieces: a number, a word and a "?" each get their
+   own direction and land in the wrong order. Undo that so each line is one right-to-left sentence
+   (its container gets dir="rtl" from src/context/TranslateContext.tsx). Fragments we marked
+   ourselves (data-im-rtl) keep their direction. */
+html.translated-rtl font[dir]:not([data-im-rtl]) {
+  unicode-bidi: normal !important;
+}
+/* A sentence split across flex items (e.g. the rotating headline word + the rest): in Arabic the
+   pieces go right-to-left too, while the row stays aligned where it was. */
+html.translated-rtl [data-rtl-row] {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+/* Smooth open/close for <details> panels (library changelog). Browsers without ::details-content just snap open. */
+.vk-details-anim {
+  interpolate-size: allow-keywords;
+}
+.vk-details-anim::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: block-size 0.25s ease, opacity 0.2s ease, content-visibility 0.25s allow-discrete;
+}
+.vk-details-anim[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vk-details-anim::details-content { transition: none; }
+}
+
+
+/* Milo chat resizing */
+.milo-chat-resizable {
+  width: 100%;
+  height: 560px;
+  min-width: 0;
+  min-height: 380px;
+  max-width: 100%;
+  max-height: 85vh;
+  resize: vertical;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .milo-chat-resizable {
+    width: 100%;
+    height: 520px;
+    min-width: 0;
+    min-height: 360px;
+    max-height: 75dvh;
+    resize: vertical;
+  }
+}

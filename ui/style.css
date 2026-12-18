@@ -1,0 +1,16 @@
+@import './theme.css';
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('./fonts/inter.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('./fonts/space-grotesk.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url('./fonts/jetbrains-mono.woff2') format('woff2'); }
+:root { --font-inter: 'Inter', sans-serif; --font-space-grotesk: 'Space Grotesk', sans-serif; --font-jetbrains-mono: 'JetBrains Mono', monospace; }
+body { margin: 0; background: #000; color: #f2f2f5; }
+button, a { -webkit-app-region: no-drag; }
+
+/* Density is scoped to the installed launcher; the website retains its grid breakpoints. */
+.launcher-shell [data-library-grid] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.launcher-shell [data-library-grid] > article { height: auto; }
+@media (max-width: 900px) { .launcher-shell [data-library-grid] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

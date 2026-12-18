@@ -1,0 +1,21 @@
+{
+  "identifier": "xyz.itsmarwan.launcher.dev",
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "ItsMarwan Launcher — Development",
+        "width": 1240,
+        "height": 820,
+        "minWidth": 860,
+        "minHeight": 600,
+        "backgroundColor": "#000000",
+        "devtools": true,
+        "decorations": false
+      }
+    ],
+    "security": {
+      "devCsp": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost https: data:; connect-src ipc: http://ipc.localhost http://localhost:1420 ws://localhost:1420; font-src 'self' data:"
+    }
+  }
+}
