@@ -30,3 +30,11 @@ Release builds contact the ItsMarwan service. Start sign-in in the launcher, the
 - scripts/ui-smoke.mjs tests the compiled interface without a live account.
 
 No server signing key, database credentials or website checkout are needed. See SECURITY.md for the trust model and LICENSE for distribution status.
+
+## License
+
+The launcher source code and documentation are available under the [MIT License](LICENSE). Keep the copyright and permission notice with copies and substantial portions of the software, including commercial forks.
+
+The MIT grant excludes the artwork in `ui/assets/`, including the ItsMarwan logo, icons and fallback banner. All rights to that artwork are reserved. Replace it with your own artwork before distributing a fork unless you have separate permission. No trademark rights are granted.
+
+Bundled fonts have [their own licenses](ui/fonts/licenses/). Dependencies retain their respective licenses. This repository grants no rights to the hosted service, backend code or marketplace downloads. Each downloaded asset remains subject to its own license.
