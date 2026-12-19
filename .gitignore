@@ -2,6 +2,10 @@
 /*
 !/.gitignore
 !/.gitattributes
+!/.github/
+!/.github/workflows/
+!/.github/workflows/release.yml
+!/.github/workflows/release.yml
 !/README.md
 !/SECURITY.md
 !/LICENSE
